@@ -1,0 +1,6 @@
+flask
+werkzeug
+opencv-python
+opencv-contrib-python
+ultralytics
+numpy

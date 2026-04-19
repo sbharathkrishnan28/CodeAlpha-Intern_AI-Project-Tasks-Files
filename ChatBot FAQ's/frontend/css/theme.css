@@ -1,0 +1,70 @@
+/* ChatGPT Dark Mode Theme */
+body {
+    background-color: #212121;
+    color: #ececec;
+}
+
+.chat-wrapper {
+    background-color: #212121;
+}
+
+.chat-header {
+    background-color: #212121;
+    color: #ececec;
+}
+
+.bot-avatar {
+    background-color: #ffffff;
+    color: #212121;
+}
+
+.bot-message {
+    color: #ececec;
+}
+
+.user-message .message-content {
+    background-color: #2f2f2f;
+    color: #ececec;
+}
+
+#user-input {
+    background-color: #2f2f2f;
+    color: #ececec;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#user-input::placeholder {
+    color: #9b9b9b;
+}
+
+#user-input:focus {
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+.send-btn {
+    background-color: #ececec;
+    color: #212121;
+}
+
+.send-btn:hover {
+    background-color: #d1d5db;
+}
+
+.disclaimer {
+    color: #9b9b9b;
+}
+
+.typing-indicator .dot {
+    background-color: #ececec;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #424242;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #616161;
+}

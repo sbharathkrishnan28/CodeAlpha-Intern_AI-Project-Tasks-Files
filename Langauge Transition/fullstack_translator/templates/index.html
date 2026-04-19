@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FullStack Translator Hub</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/history.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="history-sidebar">
+            <h2 class="history-title"><i class="fa-solid fa-clock-rotate-left"></i> History Database</h2>
+            <button id="refresh-history-btn" class="refresh-btn" title="Refresh SQLite DB">
+                <i class="fa-solid fa-rotate-right"></i> Refresh
+            </button>
+            <div id="history-list" class="history-list">
+                <p style="color: #94a3b8; padding: 1rem;">No translations mapped yet...</p>
+            </div>
+        </aside>
+
+        <main class="app-container">
+            <header>
+                <h1><i class="fa-solid fa-language"></i> LinguaSync Pro</h1>
+                <p>Python Flask Backend + SQLite + Cloud Text-to-Speech</p>
+            </header>
+
+            <div class="translator-card">
+                <div class="translator-sides">
+                    
+                    <div class="side source-side">
+                        <div class="controls-top">
+                            <select class="lang-select" id="source-lang"></select>
+                        </div>
+                        <div class="textarea-wrapper">
+                            <textarea id="source-text" placeholder="Enter text to translate..." spellcheck="false"></textarea>
+                            <div class="character-count"><span id="char-count">0</span> / 500</div>
+                        </div>
+                        <div class="controls-bottom">
+                            <div class="actions">
+                                <button class="icon-btn server-audio" id="listen-source" title="Fetch Python Audio">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </button>
+                                <button class="icon-btn" id="copy-source" title="Copy">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exchange-wrapper">
+                        <button id="exchange-btn" title="Swap languages">
+                            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                        </button>
+                    </div>
+
+                    <div class="side target-side">
+                        <div class="controls-top">
+                            <select class="lang-select" id="target-lang"></select>
+                        </div>
+                        <div class="textarea-wrapper">
+                            <textarea id="target-text" placeholder="Translation will appear here from DB..." readonly spellcheck="false"></textarea>
+                        </div>
+                        <div class="controls-bottom">
+                            <div class="actions">
+                                <button class="icon-btn server-audio" id="listen-target" title="Fetch Python Audio">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </button>
+                                <button class="icon-btn" id="copy-target" title="Copy">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="translate-action">
+                    <button id="translate-btn">
+                        <span>Translate via Python</span>
+                        <i class="fa-solid fa-bolt"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Hidden audio element for TTS playback -->
+    <audio id="tts-player" style="display:none;"></audio>
+    <div id="toast" class="toast"></div>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

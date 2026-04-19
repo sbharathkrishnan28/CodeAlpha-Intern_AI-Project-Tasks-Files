@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="video-section">
+        <div class="video-container" id="video-wrapper">
+            <!-- Hidden by default, shown when stream starts -->
+            <img id="video-feed" src="" alt="Video Feed Offline">
+            <div class="offline-placeholder" id="offline-message">
+                <div class="offline-icon">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.5">
+                        <path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                    </svg>
+                    <p>Stream Offline</p>
+                    <span>Start your webcam or upload a video to begin tracking</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="controls-section">
+        <!-- Tab Switcher -->
+        <div class="tab-bar">
+            <button class="tab active" data-tab="video-tab" id="tab-video">🎬 Video Tracking</button>
+            <button class="tab" data-tab="image-tab" id="tab-image">🖼️ Image Detection</button>
+        </div>
+
+        <!-- VIDEO TAB -->
+        <div class="tab-content active" id="video-tab">
+            <div class="card">
+                <h3>📷 Live Camera</h3>
+                <button id="btn-webcam" class="btn primary">Start Webcam Stream</button>
+                <button id="btn-stop" class="btn danger">Stop Stream</button>
+            </div>
+
+            <div class="card">
+                <h3>📁 Upload Video</h3>
+                <form id="upload-form" enctype="multipart/form-data">
+                    <input type="file" name="file" id="video-file" accept="video/mp4,video/avi,video/mkv" required class="file-input">
+                    <button type="submit" class="btn primary">Upload & Track</button>
+                </form>
+            </div>
+
+            <div class="card target-search">
+                <h3>🔍 Lost & Found Settings</h3>
+                <p>Set an ID to highlight a "Lost Person"</p>
+                <div class="input-group">
+                    <input type="number" id="target-id" placeholder="Enter Target ID (e.g. 2)">
+                    <button id="btn-set-target" class="btn secondary">Set Target</button>
+                </div>
+                <p id="target-status" class="status-msg"></p>
+            </div>
+        </div>
+
+        <!-- IMAGE TAB -->
+        <div class="tab-content" id="image-tab">
+            <div class="card">
+                <h3>🖼️ Upload Image for Detection</h3>
+                <p>Upload any image to detect and identify all objects in it</p>
+                <form id="image-upload-form" enctype="multipart/form-data">
+                    <input type="file" name="image" id="image-file" accept="image/png,image/jpeg,image/jpg,image/bmp,image/webp" required class="file-input">
+                    <button type="submit" class="btn primary" id="btn-detect-image">
+                        <span id="detect-btn-text">Detect Objects</span>
+                        <span id="detect-spinner" class="spinner hidden"></span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Image Preview -->
+            <div class="card" id="image-preview-card" style="display:none;">
+                <h3>📸 Uploaded Image</h3>
+                <div class="image-preview-wrapper">
+                    <img id="image-preview" src="" alt="Preview">
+                </div>
+            </div>
+
+            <!-- Detection Results -->
+            <div class="card" id="image-result-card" style="display:none;">
+                <h3>✅ Detection Results</h3>
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <span class="stat-number" id="stat-total">0</span>
+                        <span class="stat-label">Objects Found</span>
+                    </div>
+                    <div class="stat-box highlight">
+                        <span class="stat-number" id="stat-persons">0</span>
+                        <span class="stat-label">Persons</span>
+                    </div>
+                </div>
+                <div class="image-preview-wrapper">
+                    <img id="image-result" src="" alt="Detection Result">
+                </div>
+                <div id="detections-list" class="detections-list"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
